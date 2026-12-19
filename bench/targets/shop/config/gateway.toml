@@ -1,0 +1,8 @@
+# gateway runtime config
+[upstream]
+timeout_s = 1.5
+retries = 2
+
+[rate_limit]
+enabled = false
+per_second = 1000

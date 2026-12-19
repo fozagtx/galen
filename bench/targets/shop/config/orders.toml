@@ -1,0 +1,8 @@
+# orders service runtime config
+[db]
+pool_size = 20
+acquire_timeout_s = 0.1
+
+[inventory]
+url = "http://127.0.0.1:{inventory_port}"
+timeout_s = 2.0

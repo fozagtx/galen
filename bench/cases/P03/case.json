@@ -1,0 +1,4 @@
+{"id": "P03", "title": "Connection-pool starvation (PLANTED fault, injected for the benchmark)", "planted": true, "ground_truth": "bench/ground_truth/P03.json",
+ "history": [{"message": "docs: add changelog", "dir": "h1"}],
+ "candidate": [{"message": "orders: drop explicit pool_size, rely on driver default", "dir": "c1"},
+               {"message": "orders: reuse checked-out connection while resolving stock", "dir": "c2"}]}

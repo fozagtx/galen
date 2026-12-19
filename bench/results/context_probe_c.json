@@ -1,0 +1,40 @@
+[
+ {
+  "target_tokens_estimated": 2200000,
+  "file_bytes": 10771520,
+  "rc": 1,
+  "answer": "",
+  "recalled": false,
+  "usage": {
+   "input": 0,
+   "output": 0,
+   "reasoning": 0,
+   "cache_read": 0,
+   "cost": 0.0
+  },
+  "errors": [
+   "{\"type\": \"unknown\", \"message\": \"Cannot attach a directory, special file, or file larger than 10 MiB: <tmp>/context.txt\"}"
+  ],
+  "stderr": "",
+  "wall_s": 0.0
+ },
+ {
+  "target_tokens_estimated": 2900000,
+  "file_bytes": 14199014,
+  "rc": 1,
+  "answer": "",
+  "recalled": false,
+  "usage": {
+   "input": 0,
+   "output": 0,
+   "reasoning": 0,
+   "cache_read": 0,
+   "cost": 0.0
+  },
+  "errors": [
+   "{\"type\": \"unknown\", \"message\": \"Cannot attach a directory, special file, or file larger than 10 MiB: <tmp>/context.txt\"}"
+  ],
+  "stderr": "",
+  "wall_s": 0.0
+ }
+]

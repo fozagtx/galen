@@ -1,0 +1,14 @@
+name: Galen remediation
+description: Load-test a pull request against its merge-base, run the governed Galen machine, upload the report.
+inputs:
+  baseline: {description: Baseline ref, default: origin/main}
+  target-dir: {description: Directory of the app (contains launch.py), default: ""}
+runs:
+  using: composite
+  steps:
+    - run: pip install galen
+      shell: bash
+    - run: galen --runs-dir .galen/runs run --repo . --baseline "$(git merge-base ${{ inputs.baseline }} HEAD)" --candidate HEAD --target-dir "${{ inputs.target-dir }}"
+      shell: bash
+    - uses: actions/upload-artifact@v4
+      with: {name: galen-report, path: ".galen/runs/*/report.html"}

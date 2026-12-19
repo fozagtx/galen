@@ -1,0 +1,21 @@
+# Benchmark suite. Only cases with a real repo + ground truth are runnable today.
+# status: implemented | not_implemented. Planted cases are injected faults and are labelled as such.
+cases:
+  - {id: P03, status: implemented, planted: true, split: test, scenario: {vus: 40, duration_s: 30, sleep_s: 0.05, seed: 1337}}
+  - {id: C01, status: implemented, planted: false, split: test, scenario: {vus: 40, duration_s: 30, sleep_s: 0.05, seed: 1337}}
+  - {id: P01, status: not_implemented, note: lock contention}
+  - {id: P02, status: not_implemented, note: deadlock}
+  - {id: P04, status: not_implemented, note: N+1 queries}
+  - {id: P05, status: not_implemented, note: memory leak}
+  - {id: P06, status: not_implemented, note: unbounded recompute}
+  - {id: P07, status: not_implemented, note: timeout cascade}
+  - {id: P08, status: not_implemented, note: retry amplification}
+  - {id: P09, status: not_implemented, note: thread/worker starvation}
+  - {id: P10, status: not_implemented, note: cache stampede}
+  - {id: P11, status: not_implemented, note: index lost in migration}
+  - {id: P12, status: not_implemented, note: serialization overhead}
+  - {id: C02, status: not_implemented, note: healthy control}
+  - {id: C03, status: not_implemented, note: healthy control}
+  - {id: C04, status: not_implemented, note: healthy control}
+  - {id: I01, status: not_implemented, note: intentional rate limiting (detector rule exists; no case repo yet)}
+arms: {A: galen full pack, B: fts5 4096-char chunks, C: embedding RAG 512-token chunks, D: agentic grep, E: 256K/1M truncated packs}

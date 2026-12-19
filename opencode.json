@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/subq-savant-1.4-free",
+  "mcp": {
+    "galen-mcp": {
+      "type": "local",
+      "command": [".venv/bin/galen", "--runs-dir", ".galen/runs", "mcp", "--transport", "stdio"],
+      "enabled": true,
+      "environment": { "SAVANT_BACKEND": "opencode" }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+[
+ {
+  "target_tokens_estimated": 500000,
+  "file_bytes": 2447813,
+  "rc": 0,
+  "answer": "ZX500000Q",
+  "recalled": true,
+  "usage": {
+   "input": 773549,
+   "output": 6,
+   "reasoning": 84,
+   "cache_read": 256,
+   "cost": 0.0
+  },
+  "errors": [],
+  "stderr": "",
+  "wall_s": 17.5
+ },
+ {
+  "target_tokens_estimated": 1000000,
+  "file_bytes": 4895920,
+  "rc": 0,
+  "answer": "ZX1000000Q",
+  "recalled": true,
+  "usage": {
+   "input": 1490207,
+   "output": 7,
+   "reasoning": 41,
+   "cache_read": 256,
+   "cost": 0.0
+  },
+  "errors": [],
+  "stderr": "",
+  "wall_s": 41.5
+ },
+ {
+  "target_tokens_estimated": 1400000,
+  "file_bytes": 6854514,
+  "rc": 0,
+  "answer": "ZX1400000Q",
+  "recalled": true,
+  "usage": {
+   "input": 2010299,
+   "output": 7,
+   "reasoning": 63,
+   "cache_read": 53504,
+   "cost": 0.0
+  },
+  "errors": [],
+  "stderr": "",
+  "wall_s": 62.6
+ }
+]

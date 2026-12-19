@@ -1,0 +1,9 @@
+{"case": "P03", "planted": true, "verdict_class": "REGRESSION", "fault_class": "pool_starvation",
+ "root_cause": {"path": "orders/service.py", "match_text": "stock = fetch_stock(row[1])", "tolerance_lines": 5,
+                "also": [{"path": "config/orders.toml", "removed_key": "pool_size"}]},
+ "causal_hops": [
+  {"hop": "config default: explicit pool_size removed, runtime default (5) applies", "anchors": [{"kind": "config_key", "path": "config/orders.toml"}, {"kind": "diff_hunk"}]},
+  {"hop": "connection held across the inventory HTTP call", "anchors": [{"kind": "source_range", "path": "orders/service.py"}]},
+  {"hop": "pool saturates: acquire timeouts and waiting threads", "anchors": [{"kind": "log_line", "svc": "orders", "contains": "pool acquire timeout"}, {"kind": "metric_fact"}]},
+  {"hop": "gateway times out and retries, multiplying load", "anchors": [{"kind": "log_line", "svc": "gateway", "contains": "retrying"}]},
+  {"hop": "p99 and error rate explode", "anchors": [{"kind": "metric_fact"}, {"kind": "k6_record"}]}]}

@@ -1,0 +1,3 @@
+{"id": "C01", "title": "Healthy control (harmless log-field change)", "planted": false, "ground_truth": "bench/ground_truth/C01.json",
+ "history": [{"message": "docs: add changelog", "dir": "h1"}],
+ "candidate": [{"message": "gateway: add upstream URL to request log line", "dir": "c1"}]}
