@@ -10,6 +10,11 @@ galen is an MCP server that finds why a commit got slow under load and proves th
 
 Every step is written to a hash-chained ledger. Citations the model makes are checked against the stored evidence, and any finding with a fabricated or altered citation is rejected.
 
+<p align="center">
+  <img src="assets/detect.gif" alt="galen running k6 against two commits of the P03 case and detecting a regression" width="900">
+  <br><sub>Real k6 runs on case P03, played at 3× speed.</sub>
+</p>
+
 ## Use as an MCP server
 
 galen runs on macOS and Linux with Python 3.12, [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/) and git. The model is SubQ Savant through [OpenCode](https://opencode.ai), which serves `opencode/subq-savant-1.4-free` without an API key.
@@ -67,15 +72,15 @@ This runs the same k6 scenario against both commits and stops after detection. R
 
 ## Measured results
 
-**Detection on case P03.** Real k6 runs, 15 seconds each, on an Apple silicon Mac:
+**Detection on case P03.** Three separate real k6 runs, 15 seconds per commit, on an Apple silicon Mac:
 
 | Signal | Candidate vs baseline |
 |--------|----------------------:|
-| p99 latency | 4.48× (+295 ms) |
-| Error rate | +38.6 points |
+| p99 latency | 3.45× to 4.83× (+266 to +296 ms) |
+| Error rate | +37.7 to +38.6 points |
 | Successful throughput | 0.23× |
 
-Verdict: `REGRESSION`.
+Verdict in all three: `REGRESSION`.
 
 **Context accepted by `opencode/subq-savant-1.4-free`.** A random code was planted in filler text of increasing size, and the model was asked to return it ([`bench/probe_context.py`](bench/probe_context.py), raw results in [`bench/results`](bench/results)):
 
